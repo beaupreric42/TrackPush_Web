@@ -25,6 +25,17 @@ async function localApi(path, opts) {
     const today = todayStr();
     if (!db.appOpenDates) db.appOpenDates = {};
     if (!db.appOpenDates[today]) {
+      const yesterday = new Date(today + 'T00:00:00');
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayStr = yesterday.toLocaleDateString('en-CA');
+      if (!db.appOpenDates[yesterdayStr]) {
+        const openedBefore = Object.keys(db.appOpenDates).filter((d) => d < today).sort();
+        if (openedBefore.length) {
+          const lastOpenDate = openedBefore[openedBefore.length - 1];
+          const brokenValue = streakEndingAt(db, lastOpenDate);
+          if (brokenValue > 0) db.lastBrokenStreak = { brokenAfterDate: lastOpenDate, value: brokenValue };
+        }
+      }
       db.appOpenDates[today] = true;
       saveDB(db);
     }
@@ -55,6 +66,10 @@ async function localApi(path, opts) {
       if (!['fr', 'en'].includes(body.language)) throw new Error('langue invalide');
       db.settings.language = body.language;
     }
+    if (body.logoGender !== undefined) {
+      if (!['homme', 'femme'].includes(body.logoGender)) throw new Error('genre invalide');
+      db.settings.logoGender = body.logoGender;
+    }
     if (body.timeFormat !== undefined) {
       if (!['24h', '12h'].includes(body.timeFormat)) throw new Error('format invalide');
       db.settings.timeFormat = body.timeFormat;
@@ -71,8 +86,7 @@ async function localApi(path, opts) {
   }
 
   if (path === '/api/xp' && method === 'GET') {
-    reconcileXPLog(db);
-    saveDB(db);
+    if (reconcileXPLog(db)) saveDB(db);
     const { xp } = computeXP(db);
     const rank = rankForXP(xp);
     const idx = rankIndex(rank);
@@ -87,8 +101,7 @@ async function localApi(path, opts) {
   }
 
   if (path === '/api/xp-log' && method === 'GET') {
-    reconcileXPLog(db);
-    saveDB(db);
+    if (reconcileXPLog(db)) saveDB(db);
     const log = (db.xpLog || []).slice().reverse();
     return { log };
   }
@@ -592,7 +605,7 @@ async function localApi(path, opts) {
       else if (hasNegative) framing = 'negative';
       db.bonusXP = (db.bonusXP || 0) + 20;
       pushXPLog(db, todayStr(), 'item', 20, 'Écho du passé');
-      result = { effect: 'echo_passe', note: { date: chosen.date, text: chosen.text, moods }, framing, xp: 20 };
+      result = { effect: 'echo_passe', note: { date: chosen.date, time: chosen.time, text: chosen.text, moods, pushupsAtWrite: chosen.pushupsAtWrite }, framing, xp: 20 };
     } else if (inst.itemId === 'detecteur_metal') {
       if (!force && db.activeBoosts && db.activeBoosts.detecteurEndsAt && new Date(db.activeBoosts.detecteurEndsAt) > new Date()) {
         throw new Error('detecteur_deja_actif');
@@ -611,6 +624,21 @@ async function localApi(path, opts) {
       db.dailyItemEffects[today] = db.dailyItemEffects[today].filter((e) => e.itemId !== 'radar_precision');
       db.dailyItemEffects[today].push({ itemId: 'radar_precision', rarity: 'legendaire', usedAt: new Date().toISOString() });
       result = { effect: 'radar_precision' };
+    } else if (inst.itemId === 'deuxieme_chance') {
+      if (!db.lastBrokenStreak) {
+        throw new Error('aucune_serie_a_restaurer');
+      }
+      const { brokenAfterDate } = db.lastBrokenStreak;
+      if (!db.appOpenDates) db.appOpenDates = {};
+      let cursor = new Date(brokenAfterDate + 'T00:00:00');
+      cursor.setDate(cursor.getDate() + 1);
+      const todayD = new Date(todayStr() + 'T00:00:00');
+      while (cursor <= todayD) {
+        db.appOpenDates[cursor.toLocaleDateString('en-CA')] = true;
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      delete db.lastBrokenStreak;
+      result = { effect: 'deuxieme_chance', restoredStreak: currentAppOpenStreak(db) };
     } else {
       throw new Error('effet inconnu');
     }

@@ -1,4 +1,4 @@
-const APP_VERSION = '2026-08.110';
+const APP_VERSION = '2026-08.130';
 
 const state = {
   today: null,
@@ -155,6 +155,9 @@ const TRANSLATIONS = {
     badges_section_locked: "Badges non débloqués ({n})",
     badge_secret_placeholder: "Badge secret — débloque-le pour découvrir son secret!",
     lang_title: "LANGUE",
+    logo_gender_title: "LOGO",
+    logo_gender_homme: "Homme",
+    logo_gender_femme: "Femme",
     time_format_title: "FORMAT DE L'HEURE",
     sound_title: "SONS",
     sound_toggle_label: "Sons de célébration (badge, rang, trophée, objets)",
@@ -228,6 +231,9 @@ const TRANSLATIONS = {
     item_odds_detecteur_breakdown_label: "Détecteur de métal",
     item_odds_independent_note: "Le Détecteur de métal et le Radar de précision ont chacun leur propre chance de tirage indépendante des autres objets.",
     app_streak_title: "SÉRIE D'OUVERTURE",
+    deuxieme_chance_habits_title: "RATTRAPE HIER",
+    deuxieme_chance_habits_subtitle: "Coche ce que tu as vraiment fait hier — ça ajoutera l'XP correspondant.",
+    deuxieme_chance_habits_done_btn: "Terminer",
     app_streak_current_label: "Jours d'affilée",
     app_streak_next_label: "Prochain badge de fidélité",
     app_streak_next_note: "Plus que {remaining} jour(s) pour débloquer \"{name}\"!",
@@ -287,12 +293,14 @@ const TRANSLATIONS = {
     item_name_echo_passe: "Écho du passé",
     item_name_detecteur_metal: "Détecteur de métal",
     item_name_radar_precision: "Radar de précision",
+    item_name_deuxieme_chance: "Deuxième chance",
     item_name_fragment_eternite: "Fragment d'Éternité",
     item_name_toucher_divin: "Toucher du divin",
     item_name_poussiere_etoiles: "Poussière d'étoiles",
     item_name_calendrier_celeste: "Calendrier céleste",
     item_name_echo_dore: "Écho doré",
     item_name_mode_arcenciel: "Mode arc-en-ciel",
+    item_name_silhouette_en_vie: "Silhouette en vie",
     item_desc_plume_legere: "Réduit l'objectif de push-ups pour la journée.",
     item_desc_plume_legere_specific: "Réduit l'objectif de push-ups de {pct}% pour la journée.",
     item_desc_amulette_xp: "Multiplie l'XP de chaque push-up pendant 5 minutes.",
@@ -306,12 +314,14 @@ const TRANSLATIONS = {
     item_desc_detecteur_metal: "Pendant 15 minutes, augmente tes chances de trouver un objet en faisant des séries de push-ups. L'effet de cet objet ne s'applique pas aux objets Mythiques.",
     item_desc_detecteur_metal_specific: "Pendant 15 minutes, augmente tes chances de {pct}% de trouver un objet en faisant des séries de push-ups. L'effet de cet objet ne s'applique pas aux objets Mythiques.",
     item_desc_radar_precision: "Garantit l'obtention d'un objet commun aléatoire lors de la prochaine série effectuée",
+    item_desc_deuxieme_chance: "Protège ta série d'ouverture d'une réinitialisation. Si ta série se brise, utilise cet objet pour la ramener à son dernier nombre.",
     item_desc_fragment_eternite: "Le fragment d'un accomplissement immense qui te récompense avec 5000 XP instantanément !",
     item_desc_toucher_divin: "Un halo doré permanent autour de ta barre d'XP. Activable et désactivable à volonté.",
     item_desc_poussiere_etoiles: "Change la couleur des étincelles d'XP pour un argent/violet scintillant.",
     item_desc_calendrier_celeste: "Tes journées Or au calendrier scintillent d'un dégradé or et bleu nuit.",
     item_desc_echo_dore: "Appuie sur TrackPush pour jouer une mélodie qui t'appartient.",
     item_desc_mode_arcenciel: "Ta couleur d'accent défile lentement à travers toutes les teintes de l'arc-en-ciel. Toucher du divin l'emporte si les deux sont actifs.",
+    item_desc_silhouette_en_vie: "Le logo de l'app prend vie — la silhouette se met à faire des push-ups en boucle dans l'en-tête. Activable et désactivable à volonté.",
     rarity_basique: "Commun",
     rarity_rare: "Rare",
     rarity_epique: "Épique",
@@ -481,6 +491,9 @@ const TRANSLATIONS = {
     badges_section_locked: "Locked badges ({n})",
     badge_secret_placeholder: "Secret badge — unlock it to discover its secret!",
     lang_title: "LANGUAGE",
+    logo_gender_title: "LOGO",
+    logo_gender_homme: "Man",
+    logo_gender_femme: "Woman",
     time_format_title: "TIME FORMAT",
     sound_title: "SOUND",
     sound_toggle_label: "Celebration sounds (badge, rank, trophy, items)",
@@ -554,6 +567,9 @@ const TRANSLATIONS = {
     item_odds_detecteur_breakdown_label: "Metal detector",
     item_odds_independent_note: "Metal Detector and Precision Radar each have their own drop chance, independent of the other items.",
     app_streak_title: "OPEN STREAK",
+    deuxieme_chance_habits_title: "CATCH UP ON YESTERDAY",
+    deuxieme_chance_habits_subtitle: "Check off what you actually did yesterday — it'll add the matching XP.",
+    deuxieme_chance_habits_done_btn: "Done",
     app_streak_current_label: "Days in a row",
     app_streak_next_label: "Next loyalty badge",
     app_streak_next_note: "{remaining} more day(s) to unlock \"{name}\"!",
@@ -613,12 +629,14 @@ const TRANSLATIONS = {
     item_name_echo_passe: "Echo of the Past",
     item_name_detecteur_metal: "Metal Detector",
     item_name_radar_precision: "Precision Radar",
+    item_name_deuxieme_chance: "Second Chance",
     item_name_fragment_eternite: "Fragment of Eternity",
     item_name_toucher_divin: "Touch of the Divine",
     item_name_poussiere_etoiles: "Stardust",
     item_name_calendrier_celeste: "Celestial Calendar",
     item_name_echo_dore: "Golden Echo",
     item_name_mode_arcenciel: "Rainbow Mode",
+    item_name_silhouette_en_vie: "Living Silhouette",
     item_desc_plume_legere: "Reduces today's push-up goal.",
     item_desc_plume_legere_specific: "Reduces today's push-up goal by {pct}%.",
     item_desc_amulette_xp: "Multiplies the XP of every push-up for 5 minutes.",
@@ -632,12 +650,14 @@ const TRANSLATIONS = {
     item_desc_detecteur_metal: "For 15 minutes, increases your chances of finding an item from push-up sets. This item's effect doesn't apply to Mythic items.",
     item_desc_detecteur_metal_specific: "For 15 minutes, increases your chances by {pct}% of finding an item from push-up sets. This item's effect doesn't apply to Mythic items.",
     item_desc_radar_precision: "Guarantees a random common item on your next set",
+    item_desc_deuxieme_chance: "Protects your daily streak from resetting. If your streak breaks, use this item to restore it to its last number.",
     item_desc_fragment_eternite: "A fragment of something immense that instantly rewards you with 5000 XP!",
     item_desc_toucher_divin: "A permanent golden glow around your XP bar. Can be turned on and off anytime.",
     item_desc_poussiere_etoiles: "Changes your XP sparkles into shimmering silver and purple.",
     item_desc_calendrier_celeste: "Your Gold calendar days shimmer with a gold and midnight-blue gradient.",
     item_desc_echo_dore: "Tap TrackPush to play a melody that's yours alone.",
     item_desc_mode_arcenciel: "Your accent color slowly cycles through every hue of the rainbow. Touch of the Divine takes priority if both are active.",
+    item_desc_silhouette_en_vie: "The app's logo comes to life — the silhouette does push-ups on a loop in the header. Can be turned on and off anytime.",
     rarity_basique: "Common",
     rarity_rare: "Rare",
     rarity_epique: "Epic",
@@ -788,7 +808,7 @@ const BADGE_TRANSLATIONS_EN = {
   'mille-en-cinq': { name: '1000 in 7', desc: 'Do 1000 total push-ups over 7 consecutive days' },
   'deux-mille-en-7': { name: '2000 in 7', desc: 'Do 2000 total push-ups over 7 consecutive days' },
   'semaine-promenades': { name: 'Walking Week', desc: 'Take a walk outside for 7 consecutive days' },
-  'go-abdo': { name: 'Go Abs Go', desc: 'Complete the 100 sit-ups habit 25 times' },
+  'go-abdo': { name: 'Go Abs Go!', desc: 'Complete the 100 sit-ups habit 25 times' },
   'je-note': { name: 'I note!', desc: '50 notes added in total' },
   'je-note-encore': { name: 'I note more!', desc: '100 notes added in total' },
   'je-note-encore-plus': { name: 'I note even more!', desc: '250 notes added in total' },
@@ -855,12 +875,14 @@ const ITEM_META = {
   echo_passe: { icon: '📔' },
   detecteur_metal: { icon: '📡' },
   radar_precision: { icon: '🎯' },
+  deuxieme_chance: { icon: '🍀' },
   fragment_eternite: { icon: '💠' },
   toucher_divin: { icon: '✨' },
   poussiere_etoiles: { icon: '🌠' },
   calendrier_celeste: { icon: '🌌' },
   echo_dore: { icon: '🔔' },
   mode_arcenciel: { icon: '🌈' },
+  silhouette_en_vie: { icon: '🏃' },
 };
 const RANK_NAMES_FOR_ITEMS = ['Débutant','Discipliné','Professionnel','Élite','Légende','Imbattable','Immortel','Divin'];
 
@@ -919,6 +941,26 @@ async function setLanguage(lang){
   }
 }
 
+// Le logo féminin cède toujours la place à l'animation "Silhouette en vie"
+// si elle est active (pas de version féminine du GIF pour l'instant) — voir
+// applyLogoGender().
+function applyLogoGender(gender){
+  state.logoGender = gender;
+  $('#app-wordmark').classList.toggle('logo-femme', gender === 'femme');
+  $('#logo-gender-homme').classList.toggle('active', gender !== 'femme');
+  $('#logo-gender-femme').classList.toggle('active', gender === 'femme');
+}
+
+async function setLogoGender(gender){
+  if (gender === state.logoGender) return;
+  applyLogoGender(gender);
+  await api('/api/settings', {
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ logoGender: gender }),
+  });
+}
+
 function applyTranslations(){
   document.documentElement.lang = state.lang;
   $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
@@ -932,6 +974,8 @@ function applyTranslations(){
   });
   $('#lang-fr').classList.toggle('active', state.lang === 'fr');
   $('#lang-en').classList.toggle('active', state.lang === 'en');
+  $('#logo-gender-homme').classList.toggle('active', state.logoGender !== 'femme');
+  $('#logo-gender-femme').classList.toggle('active', state.logoGender === 'femme');
   $('#time-format-24h').classList.toggle('active', state.timeFormat === '24h');
   $('#time-format-12h').classList.toggle('active', state.timeFormat === '12h');
   $('#sound-toggle').classList.toggle('active', state.soundEnabled);
@@ -1108,13 +1152,59 @@ function buildStreakAnimDigits(oldVal, newVal){
 async function playStreakIncrementAnimation(oldVal, newVal){
   const dimmer = $('#streak-anim-dimmer');
   const overlay = $('#streak-anim-overlay');
+  const logo = $('#streak-anim-logo');
+  const content = $('#streak-anim-content');
   const flame = $('#streak-anim-flame');
   const label = $('#streak-anim-label');
+  const realWordmark = $('#app-wordmark');
+  const realStreakBtn = $('#app-streak-btn');
   const cols = buildStreakAnimDigits(oldVal, newVal);
+
+  // Les vrais éléments d'en-tête restent invisibles pendant toute
+  // l'animation — seule la version animée existe visuellement, jusqu'à
+  // ce que l'atterrissage les fasse "réapparaître" à la toute fin.
+  // Filet de sécurité : si quoi que ce soit échoue en cours de route,
+  // le finally plus bas les réaffiche TOUJOURS — jamais d'en-tête coincé
+  // invisible.
+  if (realWordmark){ realWordmark.style.transition = 'opacity 0.25s ease'; realWordmark.style.opacity = '0'; }
+  if (realStreakBtn){ realStreakBtn.style.transition = 'opacity 0.25s ease'; realStreakBtn.style.opacity = '0'; }
+
+  try {
+
+  // Afficher le bon logo selon le réglage Homme/Femme choisi dans les
+  // Réglages — même logique de priorité que l'en-tête réel (Silhouette en
+  // vie n'a pas de version animée pour l'instant, donc pas concernée ici).
+  const logoMale = $('#streak-anim-logo .dumbbell-icon');
+  const logoFemale = $('#streak-anim-logo-femme');
+  if (state.logoGender === 'femme'){
+    logoMale.style.display = 'none';
+    logoFemale.style.display = 'block';
+  } else {
+    logoMale.style.display = '';
+    logoFemale.style.display = 'none';
+  }
+
+  // Position/échelle de départ du logo — petit et invisible, prêt à
+  // "se présenter" en zoom avant que la flamme n'apparaisse.
+  logo.style.transition = 'none';
+  logo.style.top = '150px';
+  logo.style.left = '50%';
+  logo.style.fontSize = '32px';
+  logo.style.transform = 'translateX(-50%) scale(0.7)';
+  logo.style.opacity = '0';
+  content.style.transition = 'none';
+  content.style.transform = 'translate(-50%,-56%) scale(1)';
+  content.style.opacity = '1';
+  void logo.offsetWidth; // force le navigateur à appliquer l'état de départ avant de transitionner
 
   dimmer.style.background = 'rgba(0,0,0,0.85)';
   overlay.style.transition = 'opacity 0.25s ease';
   overlay.style.opacity = '1';
+
+  logo.style.transition = 'opacity 0.5s ease, transform 0.5s cubic-bezier(.34,1.56,.64,1)';
+  logo.style.opacity = '1';
+  logo.style.transform = 'translateX(-50%) scale(1)';
+
   await new Promise((r) => setTimeout(r, 120));
 
   flame.animate([
@@ -1156,12 +1246,59 @@ async function playStreakIncrementAnimation(oldVal, newVal){
   });
 
   await new Promise((r) => setTimeout(r, 1900));
-  dimmer.style.transition = 'background 0.45s ease';
-  overlay.style.transition = 'opacity 0.45s ease';
+
+  // Atterrissage : le logo ET le groupe flamme/chiffre rétrécissent et
+  // glissent vers leur vraie place statique dans l'en-tête, PENDANT que
+  // les vrais éléments (restés invisibles jusqu'ici) réapparaissent au
+  // même rythme — la transition elle-même "les replace" à leur endroit.
+  const wordmarkRect = realWordmark ? realWordmark.getBoundingClientRect() : null;
+  const streakRect = realStreakBtn ? realStreakBtn.getBoundingClientRect() : null;
+
+  dimmer.style.transition = 'background 0.55s ease';
   dimmer.style.background = 'rgba(0,0,0,0)';
+
+  if (realWordmark){ realWordmark.style.transition = 'opacity 0.5s ease 0.15s'; realWordmark.style.opacity = '1'; }
+  if (realStreakBtn){ realStreakBtn.style.transition = 'opacity 0.5s ease 0.15s'; realStreakBtn.style.opacity = '1'; }
+
+  if (wordmarkRect && wordmarkRect.width > 0){
+    const logoRect = logo.getBoundingClientRect();
+    const targetScale = Math.min(1, wordmarkRect.height / (logoRect.height || 1));
+    logo.style.transition = 'opacity 0.55s ease, top 0.55s cubic-bezier(.5,0,.3,1), left 0.55s cubic-bezier(.5,0,.3,1), font-size 0.55s cubic-bezier(.5,0,.3,1), transform 0.55s cubic-bezier(.5,0,.3,1)';
+    logo.style.top = `${wordmarkRect.top}px`;
+    logo.style.left = `${wordmarkRect.left}px`;
+    logo.style.fontSize = `${32 * targetScale}px`;
+    logo.style.transform = 'translateX(0) scale(1)';
+    logo.style.opacity = '0';
+  } else {
+    logo.style.transition = 'opacity 0.4s ease';
+    logo.style.opacity = '0';
+  }
+
+  if (streakRect && streakRect.width > 0){
+    const contentRect = content.getBoundingClientRect();
+    const targetX = streakRect.left + streakRect.width / 2 - (contentRect.left + contentRect.width / 2);
+    const targetY = streakRect.top + streakRect.height / 2 - (contentRect.top + contentRect.height / 2);
+    const targetScale = (streakRect.height / contentRect.height) * 0.85;
+    content.style.transition = 'transform 0.55s cubic-bezier(.5,0,.3,1), opacity 0.55s ease';
+    content.style.transform = `translate(-50%,-56%) translate(${targetX}px, ${targetY}px) scale(${targetScale})`;
+    content.style.opacity = '0';
+  } else {
+    content.style.transition = 'opacity 0.4s ease';
+    content.style.opacity = '0';
+  }
+
+  await new Promise((r) => setTimeout(r, 600));
+  overlay.style.transition = 'opacity 0.15s ease';
   overlay.style.opacity = '0';
-  await new Promise((r) => setTimeout(r, 450));
   label.style.opacity = '0';
+
+  } finally {
+    // Filet de sécurité : peu importe ce qui s'est passé pendant
+    // l'animation (erreur, navigation, etc.), les vrais éléments
+    // d'en-tête doivent TOUJOURS finir visibles.
+    if (realWordmark) realWordmark.style.opacity = '1';
+    if (realStreakBtn) realStreakBtn.style.opacity = '1';
+  }
 }
 
 // Détecte s'il faut jouer l'animation (streak augmenté depuis la dernière
@@ -1527,6 +1664,7 @@ async function loadToday(){
   state.timeFormat = settings.timeFormat || '24h';
   state.soundEnabled = settings.soundEnabled !== false;
   state.appOpenStreak = settings.appOpenStreak || 0;
+  applyLogoGender(settings.logoGender || 'homme');
   applyAccent(state.accentColor);
   applyTranslations();
   $('#goal-echo').textContent = settings.goal;
@@ -1646,7 +1784,7 @@ function cacheDisplaySnapshot(partial){
 
 function renderXPBar(xp){
   $('#xp-rank-name').textContent = translateRankName(xp.rankName).toUpperCase();
-  $('#xp-value').textContent = xp.xp;
+  $('#xp-value').textContent = formatNumber(xp.xp);
   $('#xp-bar-fill').style.width = xp.progressPct + '%';
   restartShimmer();
   if (xp.isMaxRank){
@@ -1841,6 +1979,7 @@ async function addReps(count){
   renderDay(day);
   checkEveningReminder(day);
   await refreshXP();
+  updateActiveBoostDisplay();
   const badges = day.newlyUnlockedBadges || [];
   badges.forEach((b) => enqueueCelebration({ type:'badge', badge:b }));
   invalidateCalendarCache();
@@ -2188,9 +2327,9 @@ async function openRecordDetail(key){
     const rows = (r.bestDayByWeekday || []).map((d, idx) => {
       const dayName = t(`weekday_${idx}`);
       if (!d.date){
-        return `<div class="stat-row"><span class="stat-label">${dayName}</span><span class="stat-value-number"></span><span class="stat-date-inline">${t('record_none')}</span></div>`;
+        return `<div class="stat-row weekday-row"><span class="stat-label">${dayName}</span><span class="stat-value-number">${t('record_none')}</span></div>`;
       }
-      return `<div class="stat-row"><span class="stat-label">${dayName}</span><span class="stat-value-number">${renderTabularNumber(d.total)}</span><span class="stat-date-inline">(${formatFullDate(d.date)})</span></div>`;
+      return `<div class="stat-row weekday-row"><span class="stat-label">${dayName}, ${formatFullDate(d.date)}</span><span class="stat-value-number">${renderTabularNumber(d.total)}</span></div>`;
     }).join('');
     body.innerHTML = rows;
   } else if (RECORD_STREAK_FIELD[key]){
@@ -2318,8 +2457,8 @@ function renderStats(stats){
   $('#stat-total-notes').textContent = stats.totalNotes;
 }
 
-async function saveHabit(key, value){
-  const day = await api(`/api/habits/${state.today}`, {
+async function saveHabit(key, value, date = state.today){
+  const day = await api(`/api/habits/${date}`, {
     method:'PUT',
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ [key]: value }),
@@ -2327,24 +2466,92 @@ async function saveHabit(key, value){
   refreshXP();
   invalidateCalendarCache();
   (day.newlyUnlockedBadges || []).forEach((b) => enqueueCelebration({ type:'badge', badge:b }));
+  return day;
 }
 
-// Empêche le défilement de la page en arrière-plan pendant que la fenêtre de
-// jour est ouverte — overscroll-behavior:contain seul n'est pas fiable sur
-// Safari iOS, donc on verrouille explicitement le body en JS.
+// Après avoir utilisé "Deuxième chance", propose de rattraper les
+// habitudes d'hier (le jour juste avant celui où l'objet est utilisé) —
+// donne plus d'utilité à l'objet en ne restaurant pas QUE le compteur de
+// série, mais en offrant aussi de compléter les vraies données de la
+// journée manquée la plus récente.
+async function openDeuxiemeChanceHabitsPrompt(){
+  const yesterday = new Date(state.today + 'T00:00:00');
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yDate = yesterday.toLocaleDateString('en-CA');
+
+  const day = await api(`/api/day/${yDate}`);
+  const habitState = day.habits || {};
+
+  $('#deuxieme-chance-habits-date').innerHTML = `${formatDayHeader(yDate)}<br>${t('deuxieme_chance_habits_subtitle')}`;
+
+  const list = $('#deuxieme-chance-habits-list');
+  list.innerHTML = '';
+  const customMap = {};
+  (state.customHabits || []).forEach((ch) => { customMap[ch.id] = ch; });
+
+  state.habitOrder.forEach((key) => {
+    const custom = customMap[key];
+    const meta = custom ? { icon: custom.icon, label: custom.name } : HABIT_META()[key];
+    if (!meta) return;
+    const row = document.createElement('label');
+    row.className = 'habit-row';
+    row.innerHTML = `
+      <input type="checkbox" data-habit="${key}" ${habitState[key] ? 'checked' : ''} />
+      <span class="habit-check"></span>
+      <span class="habit-label">${meta.icon ? meta.icon + ' ' : ''}${escapeHtml(meta.label)}</span>
+    `;
+    row.querySelector('input').addEventListener('change', (e) => saveHabit(key, e.target.checked, yDate));
+    list.appendChild(row);
+  });
+
+  $('#deuxieme-chance-habits-modal').hidden = false;
+}
+
+// Empêche le défilement de la page en arrière-plan pendant qu'une fenêtre
+// est ouverte. ⚠️ Version 3 — la technique position:fixed (même simplifiée
+// avec un top:0 fixe) causait encore un décalage visuel persistant sur
+// Safari iOS (toute la page qui "remonte d'un cran", espace visible sous
+// la barre de menu) — bogue connu de Safari iOS où position:fixed sur le
+// body interagit mal avec la barre d'outils dynamique du navigateur.
+// Remplacé par la technique la plus simple possible : overflow:hidden sur
+// html+body, SANS AUCUNE manipulation de position ni de scroll. Le clic à
+// travers les éléments d'arrière-plan reste bloqué séparément (backdrop de
+// la fenêtre + pointer-events:none sur la barre de menu ci-dessous).
 function lockBodyScroll(){
-  state.scrollLockY = window.scrollY;
-  document.body.style.position = 'fixed';
-  document.body.style.top = `-${state.scrollLockY}px`;
-  document.body.style.left = '0';
-  document.body.style.right = '0';
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
 }
 function unlockBodyScroll(){
-  document.body.style.position = '';
-  document.body.style.top = '';
-  document.body.style.left = '';
-  document.body.style.right = '';
-  window.scrollTo(0, state.scrollLockY || 0);
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+}
+
+// Verrouillage/déverrouillage AUTOMATIQUE du défilement d'arrière-plan pour
+// TOUTES les fenêtres modales (`.modal-backdrop`), sans avoir à ajouter un
+// appel manuel à chaque nouvelle fenêtre — un observateur surveille l'état
+// `hidden` de chacune et verrouille dès qu'AU MOINS UNE est visible,
+// déverrouille seulement quand PLUS AUCUNE ne l'est.
+function initModalScrollLock(){
+  const tabbar = $('#tabbar');
+  const check = () => {
+    let anyOpen = false;
+    $$('.modal-backdrop').forEach((m) => { if (!m.hidden) anyOpen = true; });
+    if (anyOpen) lockBodyScroll(); else unlockBodyScroll();
+    // Défense supplémentaire, au-delà du z-index : Safari iOS a des bogues
+    // connus de "clic à travers" quand plusieurs éléments position:fixed
+    // avec backdrop-filter se superposent (la fenêtre ET la barre de menu
+    // en ont toutes les deux). On désactive explicitement les clics sur la
+    // barre plutôt que de se fier uniquement à l'empilement visuel.
+    if (tabbar) tabbar.style.pointerEvents = anyOpen ? 'none' : '';
+  };
+  const observer = new MutationObserver((mutations) => {
+    const relevant = mutations.some((m) => m.target.classList && m.target.classList.contains('modal-backdrop'));
+    if (relevant) check();
+  });
+  $$('.modal-backdrop').forEach((m) => {
+    observer.observe(m, { attributes: true, attributeFilter: ['hidden'] });
+  });
+  check();
 }
 
 async function openDayModal(date){
@@ -2564,14 +2771,14 @@ function buildMonthlySummaryHTML(s){
             <img alt="" />
             <div class="photo-reveal-overlay">👁️</div>
           </div>
-          <div class="ms-photo-caption">${formatShortDate(s.firstPhoto.date)}</div>
+          <div class="ms-photo-caption">${formatFullDate(s.firstPhoto.date)}</div>
         </div>
         <div class="ms-photo-col">
           <div class="modal-photo-item blurred" data-ms-photo="${s.lastPhoto.filename}">
             <img alt="" />
             <div class="photo-reveal-overlay">👁️</div>
           </div>
-          <div class="ms-photo-caption">${formatShortDate(s.lastPhoto.date)}</div>
+          <div class="ms-photo-caption">${formatFullDate(s.lastPhoto.date)}</div>
         </div>
       </div>`}
     </div>`;
@@ -2607,7 +2814,7 @@ function buildMonthlySummaryHTML(s){
       <div class="ms-stat-row"><span class="ms-stat-label">${t('ms_avg_dayoff')}</span><span class="ms-stat-value">${s.avgDayOff !== null ? s.avgDayOff : '—'}</span></div>`}
     </div>`;
 
-  const bestDayLabel = s.bestDay ? `${formatShortDate(s.bestDay)} — ${s.bestDayTotal}` : '—';
+  const bestDayLabel = s.bestDay ? `${formatFullDate(s.bestDay)} — ${s.bestDayTotal}` : '—';
   const bonusSection = `
     <div class="ms-section">
       <div class="ms-label">${t('ms_bonus_label')}</div>
@@ -2766,7 +2973,11 @@ function updateNudgeCard(locked){
 
 function formatShortDate(dateStr){
   const d = new Date(dateStr + 'T00:00:00');
-  return `${d.getDate()} ${MONTH_NAMES()[d.getMonth()].slice(0,3)} ${d.getFullYear()}`;
+  const day = d.getDate();
+  const month = MONTH_NAMES()[d.getMonth()].slice(0, 3);
+  const year = d.getFullYear();
+  if (state.lang === 'en') return `${month} ${day}, ${year}`;
+  return `${day} ${month} ${year}`;
 }
 
 // Enveloppe chaque chiffre dans sa propre case de largeur fixe — garantit un
@@ -2780,7 +2991,11 @@ function renderTabularNumber(num){
 
 function formatFullDate(dateStr){
   const d = new Date(dateStr + 'T00:00:00');
-  return `${d.getDate()} ${MONTH_NAMES()[d.getMonth()]} ${d.getFullYear()}`;
+  const day = d.getDate();
+  const month = MONTH_NAMES()[d.getMonth()];
+  const year = d.getFullYear();
+  if (state.lang === 'en') return `${month} ${day}, ${year}`;
+  return `${day} ${month} ${year}`;
 }
 
 function formatTimeDisplay(timeStr){
@@ -2895,8 +3110,6 @@ function openInventory(){
   $('#inventory-modal').hidden = false;
   $('#inventory-pager').scrollLeft = 0;
   $$('#inventory-page-dots .page-dot').forEach((d, i) => d.classList.toggle('active', i === 0));
-  $('#inventory-header-icon').src = 'inventory-icon-medium.png';
-  $('#inventory-header-title').textContent = t('inventory_title');
   loadInventory();
 }
 function closeInventory(){
@@ -2993,6 +3206,8 @@ function applyMythicCosmetic(itemId, active){
   } else if (itemId === 'calendrier_celeste'){
     state.calendrierCelesteActive = !!active;
     document.body.classList.toggle('calendrier-celeste-active', !!active);
+  } else if (itemId === 'silhouette_en_vie'){
+    $('#app-wordmark').classList.toggle('silhouette-active', !!active);
   } else if (itemId === 'echo_dore'){
     state.echoDoreActive = !!active;
     document.body.classList.toggle('echo-dore-active', !!active);
@@ -3175,11 +3390,27 @@ async function useItemDirect(itemId, instanceId, force){
     const res = await api(`/api/inventory/use/${instanceId}`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(force ? { force: true } : {}) });
     const r = res.result;
     if (r.effect === 'echo_passe'){
-      const msg = t('use_item_echo_result_' + r.framing) + `<div class="ms-empty-note" style="margin-top:10px;">"${escapeHtml(r.note.text)}"</div>`;
+      const n = r.note;
+      const moodTagsHtml = (n.moods && n.moods.length)
+        ? `<div class="note-mood-tags" style="justify-content:center;margin-top:8px;">${n.moods.map((m) => `<span class="note-mood-tag">${MOOD_LABELS()[m] || m}</span>`).join('')}</div>`
+        : '';
+      const pushupsLabel = n.pushupsAtWrite !== undefined ? ` – ${n.pushupsAtWrite} ${t('pushups_word')}` : '';
+      const timeLabel = n.time && n.time !== '00:00' ? ` · ${formatTimeDisplay(n.time)}` : '';
+      const metaLine = `<div class="modal-date" style="margin-bottom:4px;">${formatFullDate(n.date)}${timeLabel}${pushupsLabel}</div>`;
+      const msg = t('use_item_echo_result_' + r.framing) + `<div class="ms-empty-note" style="margin-top:10px;">"${escapeHtml(n.text)}"</div>`;
       $('#use-item-icon').textContent = ITEM_META[itemId].icon;
       $('#use-item-name').textContent = t(`item_name_${itemId}`);
-      $('#use-item-body').innerHTML = `<p>${msg}</p>`;
+      $('#use-item-body').innerHTML = `${metaLine}${moodTagsHtml}<p>${msg}</p>`;
       $('#use-item-modal').hidden = false;
+    }
+    if (r.effect === 'deuxieme_chance'){
+      const oldVal = state.appOpenStreak || 0;
+      const newVal = r.restoredStreak;
+      state.appOpenStreak = newVal;
+      $('#app-streak-count').textContent = newVal;
+      $('#app-streak-btn').hidden = newVal <= 0;
+      await playStreakIncrementAnimation(oldVal, newVal);
+      openDeuxiemeChanceHabitsPrompt();
     }
     refreshXP();
     invalidateCalendarCache();
@@ -3356,6 +3587,7 @@ async function saveAccentColor(hex){
 // ---------- Wire up ----------
 function init(){
   window.scrollTo(0, 0);
+  initModalScrollLock();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible'){
       restartShimmer();
@@ -3514,7 +3746,6 @@ function init(){
   ];
   $('#app-streak-btn').addEventListener('click', async () => {
     const current = state.appOpenStreak || 0;
-    $('#app-streak-current-value').textContent = current;
     const next = APP_STREAK_TIERS.find((tier) => current < tier.days);
     const grid = $('#app-streak-badge-grid');
     grid.innerHTML = '';
@@ -3538,6 +3769,9 @@ function init(){
   $('#special-day-go-btn').addEventListener('click', closeSpecialDay);
   const closeAppStreak = () => { $('#app-streak-modal').hidden = true; };
   $('#app-streak-close-x').addEventListener('click', closeAppStreak);
+  const closeDeuxiemeChanceHabits = () => { $('#deuxieme-chance-habits-modal').hidden = true; };
+  $('#deuxieme-chance-habits-close-x').addEventListener('click', closeDeuxiemeChanceHabits);
+  $('#deuxieme-chance-habits-done-btn').addEventListener('click', closeDeuxiemeChanceHabits);
   $('#app-wordmark').addEventListener('click', () => {
     if (state.echoDoreActive) playEchoDoreMelody();
   });
@@ -3546,8 +3780,6 @@ function init(){
   inventoryPager.addEventListener('scroll', () => {
     const idx = Math.round(inventoryPager.scrollLeft / inventoryPager.clientWidth);
     inventoryDots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    $('#inventory-header-icon').src = idx === 1 ? 'inventory-mythic-icon-medium.png' : 'inventory-icon-medium.png';
-    $('#inventory-header-title').textContent = t(idx === 1 ? 'inventory_mythic_title' : 'inventory_title');
   });
   $('#inventory-close-x').addEventListener('click', closeInventory);
 
@@ -3644,10 +3876,12 @@ function init(){
     refreshItemOdds();
   }
 
-  $('#inventory-header-icon').addEventListener('click', () => {
+  const openOddsFromInventoryHeader = () => {
     const idx = Math.round(inventoryPager.scrollLeft / inventoryPager.clientWidth);
     openItemOddsModal(idx === 1);
-  });
+  };
+  $('#inventory-header-icon').addEventListener('click', openOddsFromInventoryHeader);
+  $('#inventory-header-icon-mythic').addEventListener('click', openOddsFromInventoryHeader);
   $('#item-odds-slider').addEventListener('input', refreshItemOdds);
   $('#item-odds-details-toggle').addEventListener('click', () => {
     const list = $('#item-odds-details-list');
@@ -3802,6 +4036,8 @@ function init(){
 
   $('#lang-fr').addEventListener('click', () => setLanguage('fr'));
   $('#lang-en').addEventListener('click', () => setLanguage('en'));
+  $('#logo-gender-homme').addEventListener('click', () => setLogoGender('homme'));
+  $('#logo-gender-femme').addEventListener('click', () => setLogoGender('femme'));
 
   $('#time-format-24h').addEventListener('click', () => setTimeFormat('24h'));
   $('#time-format-12h').addEventListener('click', () => setTimeFormat('12h'));

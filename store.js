@@ -78,8 +78,8 @@ const ITEMS = [
     },
   },
   {
-    id: 'radar_precision', name: 'Radar de précision', minRank: 1,
-    rarities: { legendaire: { guarantee: true, maxStack: 1, weight: 1 } },
+    id: 'echo_passe', name: 'Écho du passé', minRank: 1, minAppDays: 30,
+    rarities: { rare: { echo: true, maxStack: 2, weight: 1 } },
   },
   {
     id: 'detecteur_metal', name: 'Détecteur de métal', minRank: 0,
@@ -89,8 +89,12 @@ const ITEMS = [
     },
   },
   {
-    id: 'echo_passe', name: 'Écho du passé', minRank: 1, minAppDays: 30,
-    rarities: { rare: { echo: true, maxStack: 2, weight: 1 } },
+    id: 'radar_precision', name: 'Radar de précision', minRank: 1,
+    rarities: { legendaire: { guarantee: true, maxStack: 1, weight: 1 } },
+  },
+  {
+    id: 'deuxieme_chance', name: 'Deuxième chance', minRank: 1,
+    rarities: { legendaire: { protectStreak: true, maxStack: 1, weight: 1 } },
   },
 ];
 
@@ -104,6 +108,7 @@ const MYTHIC_ITEMS = [
   // Écho doré retiré du jeu — voir server.js pour la note complète.
   // { id: 'echo_dore', name: 'Écho doré', minRank: 1, cosmetic: true, weight: 1 },
   { id: 'mode_arcenciel', name: 'Mode arc-en-ciel', minRank: 1, cosmetic: true, weight: 1 },
+  { id: 'silhouette_en_vie', name: 'Silhouette en vie', minRank: 1, cosmetic: true, weight: 1 },
 ];
 
 const DROP_CHANCE_FLOOR = 0.03;
@@ -180,6 +185,7 @@ function mythiqueChance(count) {
 // rank, flat 7% per set regardless of size. 70% Rare / 30% Épique.
 const DETECTEUR_CHANCE = 0.05;
 const RADAR_PRECISION_CHANCE = 0.02;
+const DEUXIEME_CHANCE_ODDS = 0.01;
 const DETECTEUR_RARE_SHARE = 0.75;
 
 function currentInventoryCount(db, itemId, rarity) {
@@ -259,6 +265,12 @@ function attemptItemDrop(db, entry, rng) {
   if (rankIdx >= 1 && rng() < RADAR_PRECISION_CHANCE) {
     if (currentInventoryCount(db, 'radar_precision', 'legendaire') < 1) {
       drops.push({ itemId: 'radar_precision', rarity: 'legendaire', mythic: false });
+    }
+  }
+
+  if (rankIdx >= 1 && rng() < DEUXIEME_CHANCE_ODDS) {
+    if (currentInventoryCount(db, 'deuxieme_chance', 'legendaire') < 1) {
+      drops.push({ itemId: 'deuxieme_chance', rarity: 'legendaire', mythic: false });
     }
   }
 
@@ -548,6 +560,9 @@ function logTrophyProgressForDate(db, date) {
   if (pct >= 1 && !logged.has('trophy_or')) {
     pushXPLog(db, date, 'trophy_or', table.or - table.argent, 'Trophée Or');
   }
+  if (!logged.has('platinum_week') && isPlatinumCompletionDate(db, date)) {
+    pushXPLog(db, date, 'platinum_week', 50, 'Trophée Platine (semaine parfaite)');
+  }
 }
 
 function derelockTrophyProgressForDate(db, date) {
@@ -604,9 +619,9 @@ function derelockHabitProgressForDate(db, date) {
 
 function reconcileXPLog(db) {
   const today = todayStr();
-  if (db.xpLogLastDate === today) return;
+  if (db.xpLogLastDate === today) return false;
   const floorStr = db.xpLogLastDate ? null : earliestAnyDataDate(db);
-  if (!db.xpLogLastDate && !floorStr) { db.xpLogLastDate = today; return; }
+  if (!db.xpLogLastDate && !floorStr) { db.xpLogLastDate = today; return true; }
 
   let cursor = db.xpLogLastDate
     ? new Date(db.xpLogLastDate + 'T00:00:00')
@@ -620,7 +635,7 @@ function reconcileXPLog(db) {
 
     logTrophyProgressForDate(db, ds);
 
-    if (isPlatinumCompletionDate(db, ds) && !hasXPLogReason(db, ds, 'platinum_week')) pushXPLog(db, ds, 'platinum_week', 50, 'Semaine Platine complétée');
+    if (isPlatinumCompletionDate(db, ds) && !hasXPLogReason(db, ds, 'platinum_week')) pushXPLog(db, ds, 'platinum_week', 50, 'Trophée Platine (semaine parfaite)');
 
     (db.graineUses || []).filter((u) => u.date === ds).forEach((u) => {
       if (hasXPLogReason(db, ds, 'graine_patience')) return;
@@ -631,6 +646,7 @@ function reconcileXPLog(db) {
     db.xpLogLastDate = ds;
     cursor.setDate(cursor.getDate() + 1);
   }
+  return true;
 }
 
 function cleanDaysCount(db, key) {
@@ -1094,6 +1110,20 @@ function currentAppOpenStreak(db) {
   return run;
 }
 
+function streakEndingAt(db, endDateStr) {
+  const dates = Object.keys(db.appOpenDates || {}).sort();
+  if (!dates.length) return 0;
+  let cursor = new Date(dates[0] + 'T00:00:00');
+  const end = new Date(endDateStr + 'T00:00:00');
+  let run = 0;
+  while (cursor <= end) {
+    const ds = cursor.toLocaleDateString('en-CA');
+    if (db.appOpenDates && db.appOpenDates[ds]) run++; else run = 0;
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return run;
+}
+
 function daysSinceStart(db) {
   const start = earliestAnyDataDate(db);
   if (!start) return 0;
@@ -1128,6 +1158,7 @@ function computeAllBadgeStats(db) {
     // Enveloppe VOLUME DE PUSH-UPS
     bestSingleEntry: bestSingleEntry(db),
     bestDailyTotal: bestDailyTotal(db),
+    todayTotal: totalForDate(db, todayStr()),
     bestConsecutive7DaySum: bestConsecutiveDaySum(db, 7),
     bestMonthlyTotal: bestMonthlyTotal(db),
     totalPushupsEver: db.entries.reduce((s, e) => s + e.count, 0),
@@ -1168,7 +1199,7 @@ function computeBadgeProgress(badgeId, stats, db) {
   if (badgeId === 'consistance') return { current: stats.bestSingleEntry, target: 50 };
   if (badgeId === 'trente-en-un') return { current: stats.bestSingleEntry, target: 30 };
   if (badgeId === 'encore-plus') return { current: stats.bestDailyTotal, target: 200 };
-  if (badgeId === 'journee-chargee') return { current: stats.bestDailyTotal, target: 300 };
+  if (badgeId === 'journee-chargee') return { current: stats.todayTotal, target: 300 };
   if (badgeId === 'objectif-mensuel') return { current: stats.bestMonthlyTotal, target: 3500 };
   if (badgeId === 'over-9000') return { current: stats.totalPushupsEver, target: 10000 };
   if (badgeId === 'mille-en-cinq') return { current: stats.bestConsecutive7DaySum, target: 1000 };
@@ -1481,7 +1512,7 @@ const BADGES = [
   { id: 'encore-plus', name: 'Encore plus!', desc: '200 push-ups dans la même journée', xp: 150, icon: '🚀', check: (db) => firstDateWithDailyTotal(db, 200) },
   { id: 'journee-chargee', name: 'Journée chargée', desc: '300 push-ups dans la même journée', xp: 250, icon: '🏋️', check: (db) => firstDateWithDailyTotal(db, 300) },
   { id: 'mille-en-cinq', name: '1000 en 7', desc: 'Effectue 1000 push-ups au total sur 7 jours consécutifs', xp: 300, icon: '🔥', check: (db) => firstDateOfConsecutiveDaySum(db, 1000, 7) },
-  { id: 'deux-mille-en-7', name: '2000 en 7', desc: 'Effectue 2000 push-ups au total sur 7 jours consécutifs', xp: 550, icon: '🔥', secret: true, check: (db) => firstDateOfConsecutiveDaySum(db, 2000, 7) },
+  { id: 'deux-mille-en-7', name: '2000 en 7', desc: 'Effectue 2000 push-ups au total sur 7 jours consécutifs', xp: 550, icon: '🔥', check: (db) => firstDateOfConsecutiveDaySum(db, 2000, 7) },
   { id: 'objectif-mensuel', name: 'Objectif mensuel', desc: 'Effectue 3500 push-ups en 1 mois', xp: 300, icon: '📅', check: (db) => firstDateAtMonthlyTotal(db, 3500) },
   { id: 'plein-dans-le-mille', name: 'En plein dans le mille!', desc: 'Effectue 1000 push-ups au total', xp: 100, icon: '🎯', secret: true, check: (db) => firstDateAtTotalPushups(db, 1000) },
   { id: 'over-9000', name: "Au-dessus de 9000!", desc: 'Effectue 10 000 push-ups au total', xp: 500, icon: '⚡', check: (db) => firstDateAtTotalPushups(db, 10000) },

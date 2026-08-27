@@ -1,8 +1,9 @@
-const CACHE = 'pushup-tracker-v145';
+const CACHE = 'pushup-tracker-v147';
 const SHELL = [
   './', 'styles.css', 'app.js', 'manifest.json', 'store.js', 'local-api.js', 'sync.js',
   'inventory-icon-medium.png', 'inventory-icon-small.png',
   'inventory-mythic-icon-medium.png', 'icon-192.png', 'icon-512.png',
+  'silhouette-en-vie.gif',
 ];
 
 self.addEventListener('install', (e) => {

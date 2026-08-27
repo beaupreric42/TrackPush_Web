@@ -120,6 +120,17 @@ body.app-ready .topbar{
 #view-habits.cascade-play > .card:nth-of-type(1){animation-delay:0.02s;}
 #view-habits.cascade-play > .card:nth-of-type(2){animation-delay:0.09s;}
 #view-habits.cascade-play > .card:nth-of-type(3){animation-delay:0.16s;}
+/* La carte Records Personnels contient une grille dense de 10 objets —
+   le fondu standard (14px/3%) s'y perd visuellement dans tout ce
+   contenu. Mouvement plus prononcé spécifiquement ici pour qu'il reste
+   bien perceptible malgré la densité. */
+@keyframes app-fade-in-card-pronounced{
+  from{opacity:0;transform:translateY(26px) scale(0.94);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+#view-habits.cascade-play > .card:nth-of-type(1){
+  animation-name:app-fade-in-card-pronounced;
+}
 
 /* Badges: n'avait jamais eu son propre réglage, restait donc sur la
    durée générique (0.55s) — décalée par rapport aux autres pages
@@ -189,11 +200,34 @@ body.app-ready .topbar{
 body.echo-dore-active .wordmark{cursor:pointer;}
 body.echo-dore-active .wordmark:active{opacity:0.75;}
 .wordmark .accent{color:var(--fire);}
+#streak-anim-logo .accent{color:var(--fire);}
 .dumbbell-icon{
   width:auto;height:14px;color:var(--fire);
   filter:drop-shadow(0 0 6px rgba(var(--fire-r),var(--fire-g),var(--fire-b),0.6));
   flex-shrink:0;
 }
+.dumbbell-icon-gif{
+  width:auto;height:14px;
+  filter:drop-shadow(0 0 6px rgba(var(--fire-r),var(--fire-g),var(--fire-b),0.6));
+  flex-shrink:0;
+}
+/* SVG féminin (vectorisé depuis l'image d'Eric via potrace) — mêmes
+   propriétés EXACTES que .dumbbell-icon (masculin) ligne par ligne, pour
+   un glow garanti identique (même mécanisme SVG+drop-shadow, pas un
+   mask-image qui bloque le rendu du glow comme les tentatives précédentes). */
+.dumbbell-icon-femme-svg{
+  display:none;
+  width:auto;height:14px;
+  filter:drop-shadow(0 0 6px rgba(var(--fire-r),var(--fire-g),var(--fire-b),0.6));
+  flex-shrink:0;
+  color:var(--fire);
+}
+.wordmark{position:relative;}
+.wordmark.silhouette-active .dumbbell-icon{display:none;}
+.wordmark.silhouette-active .dumbbell-icon-gif{display:block;}
+.wordmark.silhouette-active .dumbbell-icon-femme-svg{display:none !important;}
+.wordmark.logo-femme .dumbbell-icon{display:none;}
+.wordmark.logo-femme .dumbbell-icon-femme-svg{display:block;}
 .goal-pill{
   background:var(--steel-dim);
   color:var(--text);
@@ -246,7 +280,7 @@ body.echo-dore-active .wordmark:active{opacity:0.75;}
   0%{opacity:0.85;transform:scale(0.88);}
   100%{opacity:0;transform:scale(1.18);}
 }
-.ring{width:240px;height:240px;transform:rotate(-90deg);}
+.ring{width:240px;height:240px;transform:rotate(-90deg);overflow:visible;}
 .ring-track{fill:none;stroke:var(--steel-dim);stroke-width:14;}
 .ring-progress{
   fill:none;stroke:var(--fire);stroke-width:14;stroke-linecap:round;
@@ -542,6 +576,7 @@ body.calendrier-celeste-active .cal-day.tr-or{
 .trophy-title{font-family:'Manrope',sans-serif;font-weight:700;font-size:22px;letter-spacing:1px;margin-bottom:6px;text-align:center;}
 .info-modal-title{font-family:'Manrope',sans-serif;font-weight:600;font-size:17px;color:var(--text);margin-bottom:6px;text-align:center;}
 .day-modal-inner{border-radius:22px;}
+.monthly-summary-modal-inner{border-radius:22px;}
 .trophy-desc{color:var(--text-muted);font-size:14px;margin-bottom:20px;text-align:center;}
 #trophy-ok{width:100%;}
 #inventory-back-btn,#item-odds-back-btn{width:100%;}
@@ -559,8 +594,24 @@ body.calendrier-celeste-active .cal-day.tr-or{
   transition:background 0.35s ease;z-index:94;
 }
 #streak-anim-overlay{
-  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:fixed;inset:0;
   z-index:95;opacity:0;pointer-events:none;
+}
+#streak-anim-logo{
+  position:absolute;top:150px;left:50%;
+  transform:translateX(-50%) scale(0.7);
+  display:flex;align-items:center;gap:7px;
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:32px;
+  letter-spacing:0.5px;color:var(--text);white-space:nowrap;
+  opacity:0;
+  transition:opacity 0.5s ease, transform 0.5s cubic-bezier(.34,1.56,.64,1), top 0.6s cubic-bezier(.5,0,.3,1), left 0.6s cubic-bezier(.5,0,.3,1), font-size 0.6s cubic-bezier(.5,0,.3,1);
+}
+#streak-anim-logo .dumbbell-icon{width:34px;height:auto;color:var(--fire);flex:none;}
+#streak-anim-logo .streak-anim-logo-femme{display:none;width:34px;height:auto;color:var(--fire);flex:none;}
+#streak-anim-content{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);
+  display:flex;flex-direction:column;align-items:center;
+  transition:transform 0.6s cubic-bezier(.5,0,.3,1), opacity 0.5s ease;
 }
 #streak-anim-flame{
   font-size:110px;transform:scale(0);
@@ -703,8 +754,8 @@ body.calendrier-celeste-active .cal-day.tr-or{
 /* ---------- Monthly summary ---------- */
 .ms-section{margin-bottom:16px;}
 .ms-label{
-  font-family:'Manrope',sans-serif;font-weight:600;font-size:11px;
-  letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;
+  font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;
+  letter-spacing:0.8px;color:var(--text);margin-bottom:10px;
 }
 .ms-trophy-row{display:flex;gap:14px;flex-wrap:wrap;}
 .ms-trophy-item{display:flex;align-items:center;gap:6px;font-size:15px;}
@@ -821,14 +872,18 @@ body.calendrier-celeste-active .cal-day.tr-or{
 .stat-label{font-size:14px;color:var(--text-muted);}
 .stat-value{font-family:'Manrope',sans-serif;font-weight:600;font-size:18px;color:var(--fire);}
 
-/* Détail par jour de semaine (Meilleure journée) : grille à 3 colonnes
-   distinctes plutôt que le flex générique ci-dessus — la date (largeur
-   variable selon 1 ou 2 chiffres pour le jour du mois) ne doit JAMAIS
-   pouvoir décaler la position du nombre de push-ups. Scopé à ce contexte
+/* Détail par jour de semaine (Meilleure journée) : grille à 2 colonnes —
+   "Jour, date complète" à gauche (flexible), nombre de push-ups aligné à
+   droite (largeur fixe via les chiffres tabulaires). 1fr sur la colonne de
+   texte, jamais sur celle du nombre, pour garder l'alignement stable peu
+   importe la longueur du nom de jour ou de la date. Scopé à ce contexte
    précis pour ne pas affecter les autres usages de .stat-row (ex. carte
    Statistiques). */
 #record-detail-body .stat-row{
   display:grid;grid-template-columns:1fr auto 112px;align-items:center;gap:8px;
+}
+#record-detail-body .weekday-row{
+  grid-template-columns:190px auto;justify-content:center;gap:12px;
 }
 #record-detail-body .stat-value-number{font-family:'Manrope',sans-serif;font-weight:600;font-size:18px;color:var(--fire);}
 
@@ -1004,13 +1059,13 @@ body.calendrier-celeste-active .cal-day.tr-or{
   margin:0 auto 4px;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.4));
 }
 .inventory-page .section-title{text-align:center;margin-top:0;margin-bottom:14px;}
-#inventory-header-title{text-align:center;margin-top:0;margin-bottom:14px;}
 
 
 .inventory-modal-inner{
   animation:inventory-open 0.38s cubic-bezier(.2,.85,.25,1.15) !important;
   transform-origin:center center;
   border-radius:22px;
+  padding-left:0;padding-right:0;
 }
 #inventory-modal{align-items:center;}
 .inventory-pager{
@@ -1019,7 +1074,7 @@ body.calendrier-celeste-active .cal-day.tr-or{
   scrollbar-width:none;-ms-overflow-style:none;
 }
 .inventory-pager::-webkit-scrollbar{display:none;height:0;}
-.inventory-page{flex:0 0 100%;min-width:0;scroll-snap-align:start;}
+.inventory-page{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:0 22px;box-sizing:border-box;}
 .inventory-page-dots{display:flex;justify-content:center;gap:8px;margin-top:16px;}
 .page-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.2);transition:background 0.2s,transform 0.2s;flex:none;}
 .page-dot.active{background:var(--fire);transform:scale(1.3);}
