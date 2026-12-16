@@ -30,8 +30,8 @@
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<link rel="stylesheet" href="styles.css" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<link rel="stylesheet" href="styles-2026-12-3.css" />
 </head>
 <body>
 
@@ -323,6 +323,7 @@
       <div class="xp-sparkle-layer" id="xp-sparkle-layer"></div>
     </div>
     <div class="xp-next" id="xp-next-label" data-i18n="xp_next_default">Prochain rang: —</div>
+    <button type="button" class="xp-info-btn" id="xp-info-btn" data-i18n-title="xp_source_title" aria-label="Comment gagner de l'XP"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="7.7" r="1.3" fill="currentColor"/><rect x="11" y="10.7" width="2" height="6.6" rx="1" fill="currentColor"/></svg></button>
   </section>
 
   <section class="quickadd card compact">
@@ -491,6 +492,27 @@
   </div>
 </div>
 
+<div class="modal-backdrop modal-backdrop-centered" id="xp-source-modal" hidden>
+  <div class="modal xp-source-modal-inner">
+    <button class="modal-close" id="xp-source-close-x">×</button>
+    <div class="section-title" data-i18n="xp_source_title">COMMENT GAGNER DE L'XP</div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_pushup">1 push-up</span><span class="xp-source-value">+1 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_drug">1 jour sans cannabis</span><span class="xp-source-value">+15 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_alcool">1 jour sans alcool</span><span class="xp-source-value">+15 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_caffeine">1 jour sans caféine</span><span class="xp-source-value">+15 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_walk">1 jour de marche à l'extérieur</span><span class="xp-source-value">+20 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_situps">1 jour de 100 sit-ups</span><span class="xp-source-value">+20 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_photo">Prendre une photo (1 fois par jour)</span><span class="xp-source-value">+5 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_bronze">Trophée Bronze du jour</span><span class="xp-source-value" id="xp-source-bronze-value">+2 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_argent">Trophée Argent du jour</span><span class="xp-source-value" id="xp-source-argent-value">+7 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_or">Trophée Or du jour</span><span class="xp-source-value" id="xp-source-or-value">+17 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_platine">Trophée Platine (semaine parfaite)</span><span class="xp-source-value">+50 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_badges">Badges débloqués</span><span class="xp-source-value"><span data-i18n="xp_source_variable_prefix">variable — </span><a href="#" id="xp-source-badges-link" class="xp-inline-link" data-i18n="xp_source_badges_link">voir Badges</a></span></div>
+    <div class="xp-source-note" data-i18n="xp_source_note">Annuler une série retire aussi ton XP.</div>
+    <button type="button" class="qbtn qbtn-primary" id="xp-source-back-btn" data-i18n="xp_log_back_btn">Retour</button>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="xp-log-modal" hidden>
   <div class="modal xp-log-modal-inner">
     <button class="modal-close" id="xp-log-close-x">×</button>
@@ -521,6 +543,12 @@
       <div class="legend-row">
         <span class="legend-item"><i class="dot platine"></i><span data-i18n="legend_platine">Platine — Semaine parfaite de 7 jours Or consécutifs</span></span>
       </div>
+      <div class="legend-row">
+        <span class="legend-item"><i class="dot" style="background:#F87171;"></i><span data-i18n="legend_habit_alcool">Alcool</span></span>
+        <span class="legend-item"><i class="dot" style="background:#FBBF24;"></i><span data-i18n="legend_habit_cafe">Café</span></span>
+        <span class="legend-item"><i class="dot" style="background:#4ADE80;"></i><span data-i18n="legend_habit_cannabis">Cannabis</span></span>
+        <span class="legend-item"><i class="dot" style="background:#60A5FA;"></i><span data-i18n="legend_habit_marche">Marche</span></span>
+      </div>
     </div>
     <div class="cal-month-total" id="cal-month-total"></div>
     <label class="cal-camera-fab" id="cal-camera-fab" data-i18n-title="cal_camera_fab_title" title="Prendre une photo">
@@ -531,6 +559,21 @@
       <input type="file" accept="image/*" id="cal-camera-input" hidden />
     </label>
   </section>
+  <section class="card" id="monthly-summary-card">
+    <button type="button" class="badges-section-toggle" id="monthly-summary-toggle">
+      <span class="section-title" data-i18n="monthly_summary_title">RÉSUMÉ MENSUEL</span>
+      <span class="badges-section-chevron" id="monthly-summary-chevron"></span>
+    </button>
+    <div id="monthly-summary-section-content" style="margin-top:14px;" hidden></div>
+  </section>
+</main>
+
+<main id="view-habits" class="view" hidden>
+  <section class="card">
+    <div class="section-title" data-i18n="records_title">RECORDS PERSONNELS</div>
+    <div id="records-grid" class="records-grid"></div>
+  </section>
+
   <section class="card trend-card">
     <div class="section-title" data-i18n="trend_title">TENDANCE — 30 DERNIERS JOURS</div>
     <div id="trend-chart-wrap"></div>
@@ -541,13 +584,6 @@
       <span class="legend-item"><i class="dot platine"></i><span data-i18n="trend_legend_platine">Platine</span></span>
       <span class="legend-item"><i class="trend-goal-swatch"></i><span data-i18n="trend_legend_goal">Objectif</span></span>
     </div>
-  </section>
-</main>
-
-<main id="view-habits" class="view" hidden>
-  <section class="card">
-    <div class="section-title" data-i18n="records_title">RECORDS PERSONNELS</div>
-    <div id="records-grid" class="records-grid"></div>
   </section>
 
   <section class="card stats-card">
@@ -561,10 +597,6 @@
     <div class="stat-row"><span class="stat-label" data-i18n="stat_total_notes_label">Notes écrites</span><span class="stat-value" id="stat-total-notes">0</span></div>
   </section>
 
-  <section class="card">
-    <div class="section-title" data-i18n="monthly_summary_title">RÉSUMÉ MENSUEL</div>
-    <div id="monthly-summary-section-content"></div>
-  </section>
 </main>
 
 <main id="view-badges" class="view" hidden>
@@ -690,21 +722,6 @@
     <div id="ranks-list"></div>
   </section>
 
-  <section class="card">
-    <div class="section-title" data-i18n="xp_source_title">COMMENT GAGNER DE L'XP</div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_pushup">1 push-up</span><span class="xp-source-value">+1 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_drug">1 jour sans cannabis</span><span class="xp-source-value">+15 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_alcool">1 jour sans alcool</span><span class="xp-source-value">+15 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_caffeine">1 jour sans caféine</span><span class="xp-source-value">+15 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_walk">1 jour de marche à l'extérieur</span><span class="xp-source-value">+20 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_situps">1 jour de 100 sit-ups</span><span class="xp-source-value">+20 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_bronze">Trophée Bronze du jour</span><span class="xp-source-value" id="xp-source-bronze-value">+2 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_argent">Trophée Argent du jour</span><span class="xp-source-value" id="xp-source-argent-value">+7 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_or">Trophée Or du jour</span><span class="xp-source-value" id="xp-source-or-value">+17 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_platine">Trophée Platine (semaine parfaite)</span><span class="xp-source-value">+50 XP</span></div>
-    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_badges">Badges débloqués</span><span class="xp-source-value"><span data-i18n="xp_source_variable_prefix">variable — </span><a href="#" id="xp-source-badges-link" class="xp-inline-link" data-i18n="xp_source_badges_link">voir Badges</a></span></div>
-    <div class="xp-source-note" data-i18n="xp_source_note">Annuler une série retire aussi ton XP.</div>
-  </section>
 
   <div class="build-tag"><span data-i18n="version_label">Version</span> <span id="build-version">—</span></div>
 </main>
@@ -731,6 +748,9 @@
 <div class="modal-backdrop modal-backdrop-centered" id="day-modal" hidden>
   <div class="modal day-modal-inner">
     <button class="modal-close" id="day-modal-close">×</button>
+    <button type="button" class="day-edit-btn" id="day-edit-btn" hidden data-i18n-title="day_edit_btn_title" title="Modifier cette journée">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
     <div class="modal-date" id="modal-date">—</div>
     <div class="modal-trophy" id="modal-trophy" hidden></div>
     <div class="modal-total" id="modal-total">0 push-ups</div>
@@ -757,6 +777,18 @@
     <div id="modal-entries-wrap">
       <div class="modal-label" data-i18n="modal_entries_title">SÉRIES</div>
       <ul id="modal-entries" class="entries-list"></ul>
+    </div>
+    <div id="day-edit-wrap" hidden>
+      <div class="day-edit-banner" data-i18n="day_edit_banner">✏️ Mode modification</div>
+      <div class="modal-label" data-i18n="modal_habits_title">HABITUDES</div>
+      <div id="day-edit-habits"></div>
+      <div class="modal-label" style="margin-top:16px;" data-i18n="modal_entries_title">SÉRIES</div>
+      <ul id="day-edit-entries" class="entries-list"></ul>
+      <form id="day-edit-add-form" class="custom-form" style="margin-top:10px;">
+        <input type="number" id="day-edit-add-input" min="1" max="200" inputmode="numeric" data-i18n-placeholder="day_edit_add_placeholder" placeholder="Nombre de push-ups" />
+        <button type="submit" class="qbtn qbtn-primary" data-i18n="day_edit_add_btn">Ajouter</button>
+      </form>
+      <button type="button" class="qbtn qbtn-primary" id="day-edit-done" style="margin-top:16px;width:100%;" data-i18n="day_edit_done_btn">Terminer</button>
     </div>
   </div>
 </div>
@@ -1020,9 +1052,9 @@
     } catch (err) { /* ignore, real data will load normally */ }
   })();
 </script>
-<script src="store.js"></script>
-<script src="local-api.js"></script>
+<script src="store-2026-12-3.js"></script>
+<script src="local-api-2026-12-3.js"></script>
 <script src="sync.js"></script>
-<script src="app.js"></script>
+<script src="app-2026-12-3.js"></script>
 </body>
 </html>

@@ -1,13 +1,15 @@
-const CACHE = 'pushup-tracker-v147';
+const CACHE = 'pushup-tracker-v148';
 const SHELL = [
-  './', 'styles.css', 'app.js', 'manifest.json', 'store.js', 'local-api.js', 'sync.js',
+  './', 'styles-2026-12-3.css', 'app-2026-12-3.js', 'manifest.json', 'store-2026-12-3.js', 'local-api-2026-12-3.js', 'sync.js',
   'inventory-icon-medium.png', 'inventory-icon-small.png',
   'inventory-mythic-icon-medium.png', 'icon-192.png', 'icon-512.png',
   'silhouette-en-vie.gif',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  // cache:'reload' = on va chercher chaque fichier NEUF sur le réseau (jamais dans le cache HTTP du navigateur / de GitHub Pages),
+  // pour ne jamais mélanger des fichiers de deux versions différentes.
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(new Request(u, { cache: 'reload' }))))));
   self.skipWaiting();
 });
 
