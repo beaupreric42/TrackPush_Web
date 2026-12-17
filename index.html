@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-<link rel="stylesheet" href="styles-2026-12-3.css" />
+<link rel="stylesheet" href="styles-2026-12-7.css" />
 </head>
 <body>
 
@@ -356,9 +356,44 @@
     </div>
     <div id="habits-list"></div>
     <button type="button" class="undo-link" id="add-custom-habit-btn" data-i18n="add_custom_habit_btn">+ Ajouter une habitude personnalisée</button>
-    <form id="custom-habit-form" class="custom-form" hidden>
+    <form id="custom-habit-form" class="custom-form custom-habit-form" hidden>
+      <div class="ch-edit-banner" id="ch-edit-banner" hidden data-i18n="custom_habit_edit_banner">✏️ MODIFIER L'HABITUDE</div>
       <input type="text" id="custom-habit-name" maxlength="40" data-i18n-placeholder="custom_habit_name_placeholder" placeholder="Nom de l'habitude" />
-      <button type="submit" class="qbtn qbtn-primary" data-i18n="add_button">Ajouter</button>
+
+      <div class="ch-field">
+        <div class="ch-label" data-i18n="custom_habit_xp_label">Cette habitude donne de l'XP?</div>
+        <div class="ch-seg" id="ch-xpmode">
+          <button type="button" class="mode-btn active" data-mode="none" data-i18n="custom_habit_xp_none">Non</button>
+          <button type="button" class="mode-btn" data-mode="check" data-i18n="custom_habit_xp_check">Quand je la coche</button>
+          <button type="button" class="mode-btn" data-mode="avoid" data-i18n="custom_habit_xp_avoid">Quand je ne la coche pas</button>
+        </div>
+      </div>
+
+      <div class="ch-field" id="ch-xp-amount-wrap" hidden>
+        <div class="ch-label" data-i18n="custom_habit_xp_amount">Combien d'XP par jour?</div>
+        <div class="ch-seg" id="ch-xp-amount">
+          <button type="button" class="mode-btn active" data-xp="5">+5 XP</button>
+          <button type="button" class="mode-btn" data-xp="10">+10 XP</button>
+          <button type="button" class="mode-btn" data-xp="15">+15 XP</button>
+        </div>
+        <div class="ch-hint" id="ch-xp-hint"></div>
+        <div class="ch-hint ch-hint-note" id="ch-edit-note" hidden data-i18n="custom_habit_edit_note">Changer l'XP ne touche jamais à l'XP déjà gagnée : la nouvelle règle s'applique à partir d'aujourd'hui (ou de demain si l'habitude est déjà cochée aujourd'hui).</div>
+      </div>
+
+      <div class="ch-field">
+        <div class="ch-toggle-row">
+          <span class="ch-label ch-label-inline" data-i18n="custom_habit_calendar_label">Afficher une pastille dans le calendrier quand elle est cochée</span>
+          <button type="button" id="ch-show-cal" class="reminder-switch" aria-label="Afficher dans le calendrier"><span class="reminder-knob"></span></button>
+        </div>
+      </div>
+
+      <div class="ch-field" id="ch-color-wrap" hidden>
+        <div class="ch-label" data-i18n="custom_habit_color_label">Couleur de la pastille</div>
+        <div class="ch-swatches" id="ch-swatches"></div>
+      </div>
+
+      <button type="submit" class="qbtn qbtn-primary ch-submit" id="ch-submit-btn" data-i18n="add_button">Ajouter</button>
+      <button type="button" class="undo-link ch-cancel" id="ch-cancel-btn" hidden data-i18n="custom_habit_cancel">Annuler</button>
     </form>
   </section>
 
@@ -503,6 +538,7 @@
     <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_walk">1 jour de marche à l'extérieur</span><span class="xp-source-value">+20 XP</span></div>
     <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_situps">1 jour de 100 sit-ups</span><span class="xp-source-value">+20 XP</span></div>
     <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_photo">Prendre une photo (1 fois par jour)</span><span class="xp-source-value">+5 XP</span></div>
+    <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_custom">Habitudes personnalisées (selon ton choix)</span><span class="xp-source-value">+5 / 10 / 15 XP</span></div>
     <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_bronze">Trophée Bronze du jour</span><span class="xp-source-value" id="xp-source-bronze-value">+2 XP</span></div>
     <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_argent">Trophée Argent du jour</span><span class="xp-source-value" id="xp-source-argent-value">+7 XP</span></div>
     <div class="xp-source-row"><span class="xp-source-label" data-i18n="xp_source_or">Trophée Or du jour</span><span class="xp-source-value" id="xp-source-or-value">+17 XP</span></div>
@@ -549,6 +585,7 @@
         <span class="legend-item"><i class="dot" style="background:#4ADE80;"></i><span data-i18n="legend_habit_cannabis">Cannabis</span></span>
         <span class="legend-item"><i class="dot" style="background:#60A5FA;"></i><span data-i18n="legend_habit_marche">Marche</span></span>
       </div>
+      <div class="legend-row" id="cal-legend-custom" hidden></div>
     </div>
     <div class="cal-month-total" id="cal-month-total"></div>
     <label class="cal-camera-fab" id="cal-camera-fab" data-i18n-title="cal_camera_fab_title" title="Prendre une photo">
@@ -1052,9 +1089,9 @@
     } catch (err) { /* ignore, real data will load normally */ }
   })();
 </script>
-<script src="store-2026-12-3.js"></script>
-<script src="local-api-2026-12-3.js"></script>
+<script src="store-2026-12-7.js"></script>
+<script src="local-api-2026-12-7.js"></script>
 <script src="sync.js"></script>
-<script src="app-2026-12-3.js"></script>
+<script src="app-2026-12-7.js"></script>
 </body>
 </html>

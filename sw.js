@@ -1,6 +1,6 @@
-const CACHE = 'pushup-tracker-v148';
+const CACHE = 'pushup-tracker-v149';
 const SHELL = [
-  './', 'styles-2026-12-3.css', 'app-2026-12-3.js', 'manifest.json', 'store-2026-12-3.js', 'local-api-2026-12-3.js', 'sync.js',
+  './', 'styles-2026-12-7.css', 'app-2026-12-7.js', 'manifest.json', 'store-2026-12-7.js', 'local-api-2026-12-7.js', 'sync.js',
   'inventory-icon-medium.png', 'inventory-icon-small.png',
   'inventory-mythic-icon-medium.png', 'icon-192.png', 'icon-512.png',
   'silhouette-en-vie.gif',
